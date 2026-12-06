@@ -233,7 +233,7 @@ bool GyroMPU6050::testConnection()
   uint8_t whoami = 0;
   if (_bus->readByte(_addr, MPU6050_RA_WHO_AM_I, &whoami) != 1) return false;
   setChipId(whoami);
-  return whoami == 0x68 || whoami == 0x72;
+  return whoami == 0x68 || whoami == 0x72 || whoami == 0x74;
 }
 
 } // namespace Espfc::Device::Gyro
