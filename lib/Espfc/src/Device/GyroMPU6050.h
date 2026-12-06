@@ -252,7 +252,7 @@ class GyroMPU6050: public GyroDevice
       uint8_t whoami = 0;
       uint8_t len = _bus->readByte(_addr, MPU6050_RA_WHO_AM_I, &whoami);
       //D("mpu6050:whoami", _addr, whoami, len);
-      return len == 1 && (whoami == 0x68 || whoami == 0x72);
+      return len == 1 && (whoami == 0x68 || whoami == 0x72 || whoami == 0x74);
     }
 
     uint8_t _dlpf;
